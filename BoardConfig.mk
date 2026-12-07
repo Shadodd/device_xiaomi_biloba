@@ -72,16 +72,14 @@ BOARD_MKBOOTIMG_ARGS += --dtb $(TARGET_PREBUILT_DTB)
 BOARD_AVB_ENABLE := true
 BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --flags 3
 
-# System as root
-BOARD_BUILD_SYSTEM_ROOT_IMAGE := false
-
 # Partitions configs
-BOARD_USES_RECOVERY_AS_BOOT := true
-TARGET_NO_RECOVERY := true
+BOARD_BUILD_SYSTEM_ROOT_IMAGE := false
 BOARD_USES_METADATA_PARTITION := true
 
 # Partitions size
 BOARD_BOOTIMAGE_PARTITION_SIZE := 67108864
+# Замените значение ниже на реальный размер раздела recovery в байтах (например, 67108864 или 134217728)
+BOARD_RECOVERYIMAGE_PARTITION_SIZE := 67108864
 
 # Dynamic Partitions
 BOARD_SUPER_PARTITION_SIZE := 9126805504
@@ -141,12 +139,11 @@ TW_EXCLUDE_DEFAULT_USB_INIT := true
 RECOVERY_SDCARD_ON_DATA := true
 TARGET_USE_CUSTOM_LUN_FILE_PATH := /config/usb_gadget/g1/functions/mass_storage.0/lun.%d/file
 
-ifneq ($(OF_HIDE_NOTCH),1)
-    # Configure Status bar icons for regular TWRP builds only
-    TW_CUSTOM_CLOCK_POS := 40
-    TW_CUSTOM_CPU_POS := 605
-    TW_STATUS_ICONS_ALIGN := center
-endif
+# Status bar icons
+TW_CUSTOM_CLOCK_POS := 40
+TW_CUSTOM_CPU_POS := 605
+TW_STATUS_ICONS_ALIGN := center
+
 # exFAT FS Support
 TW_INCLUDE_FUSE_EXFAT := true
 # NTFS Support
@@ -158,4 +155,3 @@ TW_RECOVERY_ADDITIONAL_RELINK_LIBRARY_FILES += \
     $(TARGET_OUT_SHARED_LIBRARIES)/libkeymaster4.so \
     $(TARGET_OUT_SHARED_LIBRARIES)/libkeymaster41.so \
     $(TARGET_OUT_SHARED_LIBRARIES)/libpuresoftkeymasterdevice.so
-
